@@ -1,0 +1,31 @@
+{
+  "design_method": "maximin Latin hypercube sampling",
+  "parameter_range_mm": {
+    "R": [
+      0.25,
+      1.0
+    ],
+    "H": [
+      0.02,
+      0.5
+    ]
+  },
+  "coordinate_rounding_mm": 0.001,
+  "selection_rule": "Among 4096 seeded Latin-hypercube candidates, select the design that lexicographically maximizes the minimum normalized blind-test-to-blind-test distance, then the minimum normalized blind-test-to-training distance.",
+  "citations": [
+    "McKay, Beckman, and Conover, Technometrics, 1979, doi:10.1080/00401706.1979.10489755",
+    "Morris and Mitchell, Journal of Statistical Planning and Inference, 1995, doi:10.1016/0378-3758(94)00035-T"
+  ],
+  "design_diagnostics": {
+    "minimum_normalized_distance_between_blind_test_samples": 0.11740034189804452,
+    "minimum_normalized_distance_to_training_grid": 0.004510019709244962,
+    "candidate_designs_evaluated": 4096,
+    "random_seed": 20260901,
+    "blind_test_sample_count": 24
+  },
+  "coordinate_file": "S6_pre_specified_blind_test_coordinates.csv",
+  "FDTD_script": "S6_pre_specified_blind_test_FDTD_script.lsf",
+  "coordinates_fixed_before_simulation": true,
+  "true_R_H_excluded_from_training_and_tuning": true,
+  "original_pre_simulation_record_sha256": "829fa424de9fc6a5bd817fbac820d5a49608c4d763a8f101b7fb4e05f3ba516f"
+}

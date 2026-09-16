@@ -1,0 +1,25 @@
+﻿Sample_ID,R_mm,H_mm,Design,Role
+1,0.25,0.413,maximin Latin hypercube,pre-specified independent FDTD blind test within the training R-H range
+2,0.312,0.065,maximin Latin hypercube,pre-specified independent FDTD blind test within the training R-H range
+3,0.317,0.128,maximin Latin hypercube,pre-specified independent FDTD blind test within the training R-H range
+4,0.357,0.351,maximin Latin hypercube,pre-specified independent FDTD blind test within the training R-H range
+5,0.397,0.272,maximin Latin hypercube,pre-specified independent FDTD blind test within the training R-H range
+6,0.425,0.156,maximin Latin hypercube,pre-specified independent FDTD blind test within the training R-H range
+7,0.442,0.385,maximin Latin hypercube,pre-specified independent FDTD blind test within the training R-H range
+8,0.497,0.259,maximin Latin hypercube,pre-specified independent FDTD blind test within the training R-H range
+9,0.527,0.317,maximin Latin hypercube,pre-specified independent FDTD blind test within the training R-H range
+10,0.559,0.485,maximin Latin hypercube,pre-specified independent FDTD blind test within the training R-H range
+11,0.58,0.362,maximin Latin hypercube,pre-specified independent FDTD blind test within the training R-H range
+12,0.611,0.435,maximin Latin hypercube,pre-specified independent FDTD blind test within the training R-H range
+13,0.637,0.288,maximin Latin hypercube,pre-specified independent FDTD blind test within the training R-H range
+14,0.668,0.215,maximin Latin hypercube,pre-specified independent FDTD blind test within the training R-H range
+15,0.718,0.167,maximin Latin hypercube,pre-specified independent FDTD blind test within the training R-H range
+16,0.725,0.11,maximin Latin hypercube,pre-specified independent FDTD blind test within the training R-H range
+17,0.771,0.225,maximin Latin hypercube,pre-specified independent FDTD blind test within the training R-H range
+18,0.783,0.442,maximin Latin hypercube,pre-specified independent FDTD blind test within the training R-H range
+19,0.822,0.095,maximin Latin hypercube,pre-specified independent FDTD blind test within the training R-H range
+20,0.856,0.193,maximin Latin hypercube,pre-specified independent FDTD blind test within the training R-H range
+21,0.883,0.02,maximin Latin hypercube,pre-specified independent FDTD blind test within the training R-H range
+22,0.912,0.335,maximin Latin hypercube,pre-specified independent FDTD blind test within the training R-H range
+23,0.964,0.47,maximin Latin hypercube,pre-specified independent FDTD blind test within the training R-H range
+24,0.97,0.042,maximin Latin hypercube,pre-specified independent FDTD blind test within the training R-H range

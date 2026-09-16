@@ -1,0 +1,1 @@
+This folder contains a public, relative-path check script and notebook. They verify the uploaded gate parameters, material workbook, blind-test result files, and waveform checksums without using local project paths.

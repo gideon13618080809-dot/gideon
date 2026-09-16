@@ -1,0 +1,64 @@
+# ==========================================
+# 气泡缺陷 (圆柱形) 全自动参数化与TXT导出脚本 (精准修订版)
+# ==========================================
+
+# 1. 定义你的参数数组 (软件底层单位是米，所以要乘以 1e-3)
+r_list = [0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 1.0] * 1e-3;
+h_list = [0.02, 0.06, 0.10, 0.14, 0.18, 0.22, 0.26, 0.30, 0.34, 0.38, 0.42, 0.46, 0.50] * 1e-3;
+
+group_num = 1; # 记录组数
+
+# 设定物理基准：强行固定上表面 z max 为 2mm (转为米)
+fixed_zmax = 2 * 1e-3; 
+
+# 2. 开始两层嵌套循环 (16 * 13 = 208 次)
+for(i=1 : length(r_list)) {
+    for(j=1 : length(h_list)) {
+        
+        # 强制切回建模模式 
+        switchtolayout;
+        
+        # 3. 选中圆柱体并修改尺寸与位置
+        select("defect_bubble"); 
+        
+        # --- 核心修改区 ---
+        # 绝对锁定 XY 中心坐标不变 (假设圆心在原点 0,0)
+        set("x", 0); 
+        set("y", 0);
+        
+        # 修改半径
+        set("radius", r_list(i));
+        
+        # 绝对锁定 Z 轴特征：zmax 钉死，通过改变 zmin 调节厚度
+        current_zmin = fixed_zmax - h_list(j);
+        set("z max", fixed_zmax);
+        set("z min", current_zmin);
+        # ------------------
+        
+        # 打印进度到控制台
+        ? "Running Group " + num2str(group_num) + "/208: Radius=" + num2str(r_list(i)*1e3) + "mm, Thick=" + num2str(h_list(j)*1e3) + "mm";
+        
+        # 4. 运行仿真！
+        run;
+        
+        # 5. 提取监视器数据 (时间 t 和 电场 x 分量)
+        t = getdata("time_monitor", "t");
+        Ex = getdata("time_monitor", "Ex"); 
+        
+        # 把三维矩阵拍扁成一维数组 
+        Ex_flat = pinch(Ex); 
+        
+        # 6. 生成专属文件名并导出为 TXT
+        filename = "Bubble_Group" + num2str(group_num) + "_R" + num2str(r_list(i)*1e3) + "_H" + num2str(h_list(j)*1e3) + ".txt";
+        
+        # 将 t 和 Ex 拼成两列的矩阵
+        data_matrix = [t, Ex_flat]; 
+        
+        # 导出为 txt (存放在你当前 FDTD 文件所在的同级目录)
+        write(filename, num2str(data_matrix));
+        
+        group_num = group_num + 1;
+    }
+}
+
+? "208组精准参数化仿真与TXT导出全部完成！";

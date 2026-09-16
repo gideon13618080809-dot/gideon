@@ -1,0 +1,13 @@
+{
+  "purpose": "Automation feasibility test only; this point is not one of the 24 independent blind-test samples and is excluded from all performance metrics.",
+  "R_mm": 0.333,
+  "H_mm": 0.123,
+  "wall_time_seconds": 1910.47,
+  "samples": 4574,
+  "time_range_ps": [
+    0.0,
+    59.98724634058137
+  ],
+  "output_sha256": "b62dc8d2d3e80e64e535cc29591811a7d9758f6bf0fc9006f9df629b173178ac",
+  "status": "completed"
+}

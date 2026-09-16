@@ -1,0 +1,34 @@
+{
+  "accuracy_pct": 100.0,
+  "macro_f1_pct": 100.0,
+  "thresholds_kV_per_mm": [
+    5.977872950925224,
+    6.617917095504022
+  ],
+  "severity_agreement_counts_rows_true_columns_predicted": [
+    [
+      9,
+      0,
+      0
+    ],
+    [
+      0,
+      8,
+      0
+    ],
+    [
+      0,
+      0,
+      7
+    ]
+  ],
+  "labels": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "threshold_basis": "Fixed one-third and two-thirds quantiles of the 208-point FEM Emax scan; relative field-severity tiers, not PDIV or breakdown thresholds.",
+  "out_of_range_lookup_rule": "clip each predicted coordinate to the nearest FEM-domain boundary",
+  "sample_count": 24,
+  "prediction_source": "one-time prediction without retraining; all models were fitted only on the 208-sample development dataset"
+}

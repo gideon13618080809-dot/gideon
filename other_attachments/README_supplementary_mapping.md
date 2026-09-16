@@ -1,0 +1,1 @@
+This folder keeps small supporting records that are mentioned by the supplementary numbering. S8 is included only to explain software automation feasibility and is not used for model training, model selection, blind-test metrics, or field-severity conclusions.

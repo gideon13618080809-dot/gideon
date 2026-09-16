@@ -1,0 +1,64 @@
+{
+  "software": "Ansys Lumerical FDTD 2024 R1 (v241)",
+  "source": {
+    "type": "Gaussian beam",
+    "band_THz": [
+      0.5,
+      2.0
+    ],
+    "diameter_mm": 2.0
+  },
+  "boundaries": "PML on all six FDTD boundaries",
+  "domain_mm": {
+    "x": [
+      -1.1,
+      1.1
+    ],
+    "y": [
+      -1.1,
+      1.1
+    ],
+    "z": [
+      0.35,
+      4.35
+    ]
+  },
+  "local_mesh_mm": {
+    "dx": 0.01,
+    "dy": 0.01,
+    "dz": 0.05,
+    "scope": "air gap and immediate neighboring interfaces"
+  },
+  "time_step_fs": 13.1177,
+  "simulation_time_ps": 60.0,
+  "layer_thickness_mm": {
+    "SIR": 1.5,
+    "XLPE": 1.5
+  },
+  "training_grid_mm": {
+    "R": [
+      0.25,
+      1.0,
+      0.05
+    ],
+    "H": [
+      0.02,
+      0.5,
+      0.04
+    ]
+  },
+  "pre_specified_independent_blind_test": {
+    "design": "24-point maximin Latin hypercube",
+    "seed": 20260901,
+    "rounding_mm": 0.001,
+    "status": "completed",
+    "waveforms": 24,
+    "true_value_use": "True R and H were excluded from fitting and tuning and were used only after one prediction per sample to calculate errors."
+  },
+  "monitor": {
+    "name": "time_monitor",
+    "field": "Ex",
+    "samples": 4574
+  },
+  "model_file_public_note": "The commercial Ansys Lumerical .fsp project file is not included in this public package. The layer geometry, source, boundary, mesh, time-window, training-grid, and blind-test settings needed to rebuild the model are listed here and in the Lumerical script templates."
+}

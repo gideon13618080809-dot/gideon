@@ -1,0 +1,79 @@
+{
+  "formula": "b_y=1[|y-(y0+Delta_y_hat)|<|y-y0|]; w_y(z)=P(b_y=1|z)=sigmoid(b_y0+a_y^T z); y_hat=y0+w_y*Delta_y_hat",
+  "gate_features": [
+    "log(1+response objective)",
+    "log(1+1/ambiguity margin)",
+    "log(1+Jacobian condition number)",
+    "inverse normalized boundary distance",
+    "absolute primary residual prediction",
+    "ExtraTrees-XGBoost residual disagreement",
+    "ExtraTrees ensemble standard deviation"
+  ],
+  "optimization": "L2-regularized, class-balanced logistic regression. Each beneficial-residual label is obtained for a validation sample whose R-H block was excluded from the corresponding model fit; blind-test labels are not used.",
+  "logistic_C": 1.0,
+  "random_seed": 20260901,
+  "radius_gate": {
+    "intercept": 0.23404694849582736,
+    "coefficients": [
+      0.8406684840115559,
+      -0.4228795003341174,
+      0.05210624074442975,
+      -0.4982106503688733,
+      0.5165860779456545,
+      0.12805303553396113,
+      -0.8622527930248614
+    ],
+    "beneficial_residual_rate": 0.6826923076923077,
+    "logistic_C": 1.0,
+    "feature_scaler_mean": [
+      0.08123640428443392,
+      0.7832694211480663,
+      1.2384667051596419,
+      14.619598118981335,
+      0.037575493083249714,
+      0.018350901834351615,
+      0.0631200936948332
+    ],
+    "feature_scaler_scale": [
+      0.07940522617479845,
+      0.9162914758445276,
+      0.35900670247672894,
+      17.559109763938075,
+      0.03920564543663859,
+      0.01537618686349096,
+      0.025641898243589718
+    ]
+  },
+  "thickness_gate": {
+    "intercept": -0.02357087375747803,
+    "coefficients": [
+      0.23095573312587636,
+      -0.1053463325015678,
+      -0.14799749507868212,
+      -0.5340475141530182,
+      0.607901168269616,
+      -0.27083588745922377,
+      0.07365472614038705
+    ],
+    "beneficial_residual_rate": 0.5048076923076923,
+    "logistic_C": 1.0,
+    "feature_scaler_mean": [
+      0.08123640428443392,
+      0.7832694211480663,
+      1.2384667051596419,
+      14.619598118981335,
+      0.01212452455536095,
+      0.0073302800210868395,
+      0.02719026192034235
+    ],
+    "feature_scaler_scale": [
+      0.07940522617479845,
+      0.9162914758445276,
+      0.35900670247672894,
+      17.559109763938075,
+      0.02607965690097252,
+      0.014545983544936783,
+      0.028374719217235684
+    ]
+  }
+}

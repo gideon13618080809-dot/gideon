@@ -1,0 +1,21 @@
+# Pre-specified maximin Latin-hypercube independent FDTD blind-test design.
+# Generated before simulation; the true R and H values of these blind-test samples are not used for model fitting or tuning.
+r_list = [0.250, 0.312, 0.317, 0.357, 0.397, 0.425, 0.442, 0.497, 0.527, 0.559, 0.580, 0.611, 0.637, 0.668, 0.718, 0.725, 0.771, 0.783, 0.822, 0.856, 0.883, 0.912, 0.964, 0.970] * 1e-3;
+h_list = [0.413, 0.065, 0.128, 0.351, 0.272, 0.156, 0.385, 0.259, 0.317, 0.485, 0.362, 0.435, 0.288, 0.215, 0.167, 0.110, 0.225, 0.442, 0.095, 0.193, 0.020, 0.335, 0.470, 0.042] * 1e-3;
+total_runs = 24;
+fixed_zmax = 2e-3;
+for(i=1:total_runs) {
+    switchtolayout;
+    select("defect_bubble");
+    set("x", 0);
+    set("y", 0);
+    set("radius", r_list(i));
+    set("z max", fixed_zmax);
+    set("z min", fixed_zmax-h_list(i));
+    run;
+    t = getdata("time_monitor", "t");
+    Ex = pinch(getdata("time_monitor", "Ex"));
+    filename = "BlindTest_" + num2str(i) + "_R" + num2str(r_list(i)*1e3) + "_H" + num2str(h_list(i)*1e3) + ".txt";
+    write(filename, num2str([t, Ex]));
+}
+?"PRESPECIFIED_BLIND_TEST_COMPLETE";
